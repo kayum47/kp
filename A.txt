@@ -1,138 +1,154 @@
-1. Handling Missing Values
-import pandas as pd
-import numpy as np
-df = pd.read_excel("C:/Users/Irfan/Desktop/missing_data.xlsx")
-df['Age'] = df['Age'].fillna(df['Age'].mean())
-df['Salary'] = df['Salary'].fillna(df['Salary'].median())
-df['Gender'] = df['Gender'].fillna(df['Gender'].mode()[0])
-print(df)
+import 'package:flutter/material.dart';
 
-2. Descriptive Statistics
-import pandas as pd
-df = pd.read_excel("C:/Users/Irfan/Desktop/marks.xlsx")
-print(df.mean())
-print(df.median())
-print(df.mode())
-print(df.var())
-print(df.std())
-3. Normalization
-import pandas as pd
-df = pd.read_excel("C:/Users/Irfan/Desktop/abc.xlsx")
-max_value = df['marks'].max()
-min_value = df['marks'].min()
-df['Normalized'] = ((df['marks'] - min_value) / (max_value - min_value))
-print(df)
-4. Standardization
-import pandas as pd
-from sklearn.preprocessing import StandardScaler
-df = pd.read_excel("C:/Users/Irfan/Desktop/standard.xlsx")
-scaler = StandardScaler()
-df['Scaled_Data'] = scaler.fit_transform(df[['Values']])
-print(df)
-5. Encoding
-import pandas as pd
-from sklearn.preprocessing import LabelEncoder
-df = pd.read_excel("C:/Users/Irfan/Desktop/course.xlsx")
-le = LabelEncoder()
-df['Course_Label'] = le.fit_transform(df['Course'])
-one_hot = pd.get_dummies(df['Course'])
-print(df)
-print(one_hot)
-6. Log Transformation
-import pandas as pd
-import numpy as np
-df = pd.read_excel("C:/Users/Irfan/Desktop/log_data.xlsx")
-df['Log_Transform'] = np.log(df['Values'] + 1)
-print(df)
-7. Outlier Detection
-import pandas as pd
-import numpy as np
-from scipy import stats
-df = pd.read_excel("C:/Users/Irfan/Desktop/outlier.xlsx")
-z_scores = stats.zscore(df['Values'])
-outliers = np.where(np.abs(z_scores) > 2)
-print(df.iloc[outliers[0]])
-8. EDA
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-df = pd.read_excel("C:/Users/Irfan/Desktop/student.xlsx")
-print(df.info())
-print(df.describe())
-print(df.isnull().sum())
-sns.heatmap(df.corr(), annot=True)
-plt.show()
-9. Scatter Plot
-import pandas as pd
-import matplotlib.pyplot as plt
-df = pd.read_excel("C:/Users/Irfan/Desktop/scatter.xlsx")
-plt.scatter(df['Height'], df['Weight'])
-plt.show()
-10. Histogram
-import pandas as pd
-import matplotlib.pyplot as plt
-df = pd.read_excel("C:/Users/Irfan/Desktop/histogram.xlsx")
-plt.hist(df['Marks'], bins=10)
-plt.show()
-11. Box Plot
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-df = pd.read_excel("C:/Users/Irfan/Desktop/boxplot.xlsx")
-sns.boxplot(x=df['Salary'])
-plt.show()
-12. Correlation Matrix
-import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
-df = pd.read_excel("C:/Users/Irfan/Desktop/correlation.xlsx")
-correlation = df.corr()
-sns.heatmap(correlation, annot=True)
-plt.show()
-13. Linear Regression
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-df = pd.read_excel("C:/Users/Irfan/Desktop/house_price.xlsx")
-X = df[['square_feet']]
-y = df['price']
-X_train, X_test, y_train, y_test = train_test_split(
- X, y, test_size=0.2, random_state=42
-)
-model = LinearRegression()
-model.fit(X_train, y_train)
-prediction = model.predict(X_test)
-print(prediction)
-14. Logistic Regression
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score
-df = pd.read_excel("C:/Users/Irfan/Desktop/customer.xlsx")
-X = df[['age', 'income', 'years_with_company']]
-y = df['churn']
-X_train, X_test, y_train, y_test = train_test_split(
- X, y, test_size=0.2, random_state=42
-)
-model = LogisticRegression()
-model.fit(X_train, y_train)
-y_pred = model.predict(X_test)
-print(accuracy_score(y_test, y_pred))
-15. K-Means Clustering
-import pandas as pd
-import matplotlib.pyplot as plt
-from sklearn.cluster import KMeans
-df = pd.read_excel("C:/Users/Irfan/Desktop/cluster.xlsx")
-X = df[['X', 'Y']]
-kmeans = KMeans(n_clusters=3)
-kmeans.fit(X)
-labels = kmeans.labels_
-centers = kmeans.cluster_centers_
-plt.scatter(X['X'], X['Y'], c=labels)
-plt.scatter(
- centers[:, 0],
- centers[:, 1],
- marker='X',
- s=200
-)
-plt.show()
+void main() {
+  runApp(MaterialApp(home: CounterApp()));
+}
+
+class CounterApp extends StatefulWidget {
+  @override
+  State<CounterApp> createState() => _CounterAppState();
+}
+
+class _CounterAppState extends State<CounterApp> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Counter App")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("$count", style: TextStyle(fontSize: 40)),
+
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  count++;
+                });
+              },
+              child: Text("+"),
+            ),
+
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  count--;
+                });
+              },
+              child: Text("-"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: Registration()));
+}
+
+class Registration extends StatefulWidget {
+  @override
+  State<Registration> createState() => _RegistrationState();
+}
+
+class _RegistrationState extends State<Registration> {
+  String gender = "Male";
+  bool bca = true;
+  bool mca = false;
+  bool imsc = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Student Registration")),
+      body: Column(
+        children: [
+          TextField(
+            decoration: InputDecoration(
+              labelText: "Student Name",
+              hintText: "Enter student name",
+            ),
+          ),
+
+          TextField(
+            decoration: InputDecoration(
+              labelText: "Email",
+              hintText: "Enter email address",
+            ),
+          ),
+
+          Text("Gender"),
+
+          RadioListTile(
+            title: Text("Male"),
+            value: "Male",
+            groupValue: gender,
+            onChanged: (value) {
+              setState(() {
+                gender = value!;
+              });
+            },
+          ),
+
+          RadioListTile(
+            title: Text("Female"),
+            value: "Female",
+            groupValue: gender,
+            onChanged: (value) {
+              setState(() {
+                gender = value!;
+              });
+            },
+          ),
+
+          Text("Select Course"),
+
+          CheckboxListTile(
+            title: Text("BCA"),
+            value: bca,
+            onChanged: (value) {
+              setState(() {
+                bca = value!;
+              });
+            },
+          ),
+
+          CheckboxListTile(
+            title: Text("MCA"),
+            value: mca,
+            onChanged: (value) {
+              setState(() {
+                mca = value!;
+              });
+            },
+          ),
+
+          CheckboxListTile(
+            title: Text("IMSC"),
+            value: imsc,
+            onChanged: (value) {
+              setState(() {
+                imsc = value!;
+              });
+            },
+          ),
+
+          ElevatedButton(
+            onPressed: () {
+              print("Registration Submitted");
+            },
+            child: Text("SUBMIT"),
+          ),
+        ],
+      ),
+    );
+  }
+}
